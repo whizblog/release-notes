@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "release-notes-v-two-four",
+    "title": "Less busywork. More room to build.",
+    "summary": "Saved views, a calmer inbox, and faster ways to find what matters.",
+    "content": "## Your workspace, your way\n\nSave a filtered view once and return to it from the sidebar. Share the same view with your team without changing anyone else’s defaults.\n\n### New\n\n- Named views for ongoing projects.\n- Exact-phrase search with quotation marks.\n\n### Improved\n\nThe inbox groups related updates into one conversation. Keyboard focus stays visible as you move between panels.\n\n### Fixed\n\nArchived items no longer reappear when a view is refreshed.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-28T09:00:00Z",
+    "tags": ["starter-release-notes"],
+    "metadata": {
+      "starter": "release-notes",
+      "kind": "release",
+      "version": "2.4.0",
+      "channel": "stable",
+      "changes": ["feature", "improvement", "fix"]
+    }
+  },
+  {
+    "slug": "release-notes-preview-rules",
+    "title": "A first look at rules that do the routine.",
+    "summary": "Try a visual rule builder in the preview channel.",
+    "content": "## Start with a simple rule\n\nChoose a trigger, add a condition, then preview the action. The builder shows a readable sentence before you enable anything.\n\n### In this preview\n\n- A visual condition builder.\n- A dry-run history for each rule.\n- Clear labels for actions that affect other people.\n\nOrbit is a fictional product. These release notes demonstrate a content model, not Whiz product features.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-25T09:00:00Z",
+    "tags": ["starter-release-notes"],
+    "metadata": {
+      "starter": "release-notes",
+      "kind": "release",
+      "version": "2.5.0-beta.1",
+      "channel": "preview",
+      "changes": ["feature"]
+    }
+  },
+  {
+    "slug": "release-notes-v-two-three-one",
+    "title": "The small things, working better.",
+    "summary": "A maintenance release focused on imports and keyboard navigation.",
+    "content": "## A smoother everyday\n\nCSV imports now keep empty optional fields empty. The preview shows which rows need attention before any data is written.\n\n### Fixed\n\n- Preserve leading zeroes in reference IDs.\n- Return focus to the trigger after closing a dialog.\n- Show useful feedback when an attachment is too large.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-22T09:00:00Z",
+    "tags": ["starter-release-notes"],
+    "metadata": {
+      "starter": "release-notes",
+      "kind": "release",
+      "version": "2.3.1",
+      "channel": "stable",
+      "changes": ["fix"]
+    }
+  },
+  {
+    "slug": "release-notes-v-two-three",
+    "title": "A better handoff.",
+    "summary": "Project notes and decisions now travel together.",
+    "content": "## Keep the context close\n\nPin a decision beside the work it explains. A handoff should answer what changed, why it changed, and what happens next.\n\n### Improved\n\nDecision notes support headings, lists, and code. The activity feed links straight to the relevant note.",
+    "status": "published",
+    "post_type": "post",
+    "pinned": false,
+    "featured_image": "",
+    "date": "2026-11-19T09:00:00Z",
+    "tags": ["starter-release-notes"],
+    "metadata": {
+      "starter": "release-notes",
+      "kind": "release",
+      "version": "2.3.0",
+      "channel": "stable",
+      "changes": ["improvement"]
+    }
+  }
+]

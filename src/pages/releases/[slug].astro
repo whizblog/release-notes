@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, formatDate, time, money } from '../../lib/content.js';
+import { withBase } from '../../lib/paths.js';
+import { renderMarkdown } from '../../../lib/markdown.mjs';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, posts },
+  }));
+}
+const { post, posts } = Astro.props;
+---
+
+<Layout title={post.title} description={post.summary}>
+  <article class="detail release-detail">
+    <a class="back" href={withBase('/')}>
+      All releases
+    </a>
+    <div class="release-detail-meta">
+      <span class="version">{post.metadata.version}</span>
+      <span class="channel">{post.metadata.channel}</span>
+      <time datetime={post.date}>{formatDate(post.date)}</time>
+    </div>
+    <h1>{post.title}</h1>
+    <p class="dek">{post.summary}</p>
+    <div class="change-tags">
+      {post.metadata.changes.map((v) => (
+        <span>{v}</span>
+      ))}
+    </div>
+    <div class="prose" set:html={renderMarkdown(post.content)} />
+  </article>
+</Layout>

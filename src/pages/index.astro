@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, formatDate } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+const posts = await getPosts();
+---
+
+<Layout>
+  <section class="release-masthead container">
+    <div>
+      <span class="eyebrow">THE ORBIT CHANGELOG</span>
+      <h1>
+        Always
+        <br />
+        getting better.
+      </h1>
+      <p>
+        A running record of the small improvements
+        <br class="wide" /> and big ideas landing in Orbit.
+      </p>
+      <a href="#collection" class="button">
+        See what’s new
+      </a>
+    </div>
+    <aside class="shipping-card">
+      <span class="eyebrow">FROM IDEA TO EVERYDAY</span>
+      <div class="orbit-art" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+        <b>O</b>
+      </div>
+      <p>
+        Thoughtful changes.
+        <br />
+        <strong>Shipped with care.</strong>
+      </p>
+      <span class="muted">A fictional product. A real changelog template.</span>
+    </aside>
+  </section>
+  <section class="release-layout container" id="collection">
+    <aside class="release-rail">
+      <div data-controls hidden>
+        <p class="eyebrow">CHANNEL</p>
+        <div class="controls vertical">
+          {['all', 'stable', 'preview'].map((v) => (
+            <button
+              type="button"
+              data-group="channel"
+              data-filter={v}
+              aria-pressed={v === 'all'}
+            >
+              {v === 'all'
+                ? 'All releases'
+                : v === 'stable'
+                  ? 'Stable'
+                  : 'Preview'}
+            </button>
+          ))}
+        </div>
+        <p class="eyebrow">WHAT CHANGED</p>
+        <div class="controls vertical">
+          {['all', 'feature', 'improvement', 'fix'].map((v) => (
+            <button
+              type="button"
+              data-group="changes"
+              data-filter={v}
+              aria-pressed={v === 'all'}
+            >
+              {v === 'all'
+                ? 'Everything'
+                : v === 'feature'
+                  ? 'New features'
+                  : v === 'improvement'
+                    ? 'Improvements'
+                    : 'Fixes'}
+            </button>
+          ))}
+        </div>
+        <p class="result-count" data-results aria-live="polite"></p>
+      </div>
+      <p class="rail-note">
+        New releases, without the noise. Open a version to read the full story.
+      </p>
+    </aside>
+    <div class="timeline">
+      {posts.map((p) => (
+        <article
+          class="release-card"
+          data-entry
+          data-channel={p.metadata.channel}
+          data-changes={p.metadata.changes.join('|')}
+        >
+          <div class="release-date">
+            <time datetime={p.date}>{formatDate(p.date)}</time>
+            <span class="version">{p.metadata.version}</span>
+            <span class="channel">{p.metadata.channel}</span>
+          </div>
+          <div class="release-body">
+            <div class="change-tags">
+              {p.metadata.changes.map((v) => (
+                <span>{v}</span>
+              ))}
+            </div>
+            <h2>
+              <a href={withBase('/releases/' + p.slug + '/')}>{p.title}</a>
+            </h2>
+            <p>{p.summary}</p>
+            <details>
+              <summary>Read release notes</summary>
+              <div class="prose" set:html={renderMarkdown(p.content)} />
+              <a class="permalink" href={withBase('/releases/' + p.slug + '/')}>
+                Release permalink
+              </a>
+            </details>
+          </div>
+        </article>
+      ))}
+      <p class="empty" data-empty hidden>
+        No releases match these filters. Try another channel or change type.
+      </p>
+    </div>
+  </section>
+</Layout>
