@@ -7,38 +7,16 @@ const posts = await getPosts();
 ---
 
 <Layout>
-  <section class="release-masthead container">
-    <div>
-      <span class="eyebrow">THE ORBIT CHANGELOG</span>
-      <h1>
-        Always
-        <br />
-        getting better.
-      </h1>
-      <p>
-        A running record of the small improvements
-        <br class="wide" /> and big ideas landing in Orbit.
-      </p>
-      <a href="#collection" class="button">
-        See what’s new
-      </a>
+  <div class="task-bar">
+    <h1>Orbit / releases</h1>
+    <div class="task-tools">
+      <label>
+        Search changes <input id="release-search" type="search" />
+      </label>
+      <button id="expand-releases">Expand all notes</button>
+      <button id="collapse-releases">Collapse all</button>
     </div>
-    <aside class="shipping-card">
-      <span class="eyebrow">FROM IDEA TO EVERYDAY</span>
-      <div class="orbit-art" aria-hidden="true">
-        <i></i>
-        <i></i>
-        <i></i>
-        <b>O</b>
-      </div>
-      <p>
-        Thoughtful changes.
-        <br />
-        <strong>Shipped with care.</strong>
-      </p>
-      <span class="muted">A fictional product. A real changelog template.</span>
-    </aside>
-  </section>
+  </div>
   <section class="release-layout container" id="collection">
     <aside class="release-rail">
       <div data-controls hidden>
@@ -80,9 +58,7 @@ const posts = await getPosts();
         </div>
         <p class="result-count" data-results aria-live="polite"></p>
       </div>
-      <p class="rail-note">
-        New releases, without the noise. Open a version to read the full story.
-      </p>
+      <p class="rail-note">Open a version for its full notes.</p>
     </aside>
     <div class="timeline">
       {posts.map((p) => (
@@ -122,4 +98,9 @@ const posts = await getPosts();
       </p>
     </div>
   </section>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>

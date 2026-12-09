@@ -3,7 +3,9 @@ if (controls) {
   controls.hidden = false;
   const entries = [...document.querySelectorAll('[data-entry]')],
     choices = {};
-  const search = controls.querySelector('input[type="search"]'),
+  const search =
+      controls.querySelector('input[type="search"]') ||
+      document.getElementById('release-search'),
     buttons = [...controls.querySelectorAll('[data-filter]')];
   function update() {
     const query = (search?.value || '').trim().toLocaleLowerCase();
